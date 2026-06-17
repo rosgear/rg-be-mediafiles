@@ -1,0 +1,483 @@
+/*!
+ * Панель (Desk).
+ * 
+ * Модуль "Медиафайлы".
+ * 
+ * Copyright 2015 RosGear
+ * Copyright Anton Tivonenko <anton.tivonenko@gmail.com>
+ * https://rosgear.ru/license/
+ */
+
+/**
+ * Вкладка панели.
+ */
+#rg-mediafiles-tab-body { 
+    background-color: #e7e7e7; }
+
+
+/* Заливка заднего фона сетки (см. идент. viewManager) */
+#rg-mediafiles-grid-view .x-grid-view {
+    background: url("../images/watermark.svg") no-repeat calc(100% - 25px) calc(100% - 20px);
+    background-size: 100px; }
+
+
+/**
+ * Дерево папок.
+ */
+#rg-mediafiles-tree {
+    -webkit-box-shadow: 4px 1px 6px -5px rgba(0, 0, 0, 0.31);
+    -moz-box-shadow: 4px 1px 6px -5px rgba(0, 0, 0, 0.31);
+    box-shadow: 4px 1px 6px -5px rgba(0, 0, 0, 0.31); }
+
+.rg-mediafiles-tree { 
+    background-color: #fafafa; }
+
+.rg-mediafiles-tree .x-grid-body,
+.rg-mediafiles-tree .x-grid-item { 
+    background-color: inherit; }
+
+.rg-mediafiles-tree .x-grid-item-over { 
+    background-color: #e4eeeb; }
+
+.rg-mediafiles-tree .x-grid-item-selected { 
+    background-color: #c5dace; }
+
+.rg-mediafiles-tree .x-grid-item-focused .x-grid-cell-inner:before { 
+    display: none; }
+
+
+/**
+ * Панель инструментов.
+ */
+.rg-mediafiles-toolbar { 
+    background-color: #f5f5f5; }
+
+    .rg-mediafiles-toolbar .x-mask { 
+        opacity: 0; }
+
+    .rg-mediafiles-toolbar .x-toolbar-separator-horizontal {
+        border-width: 0; }
+
+/* Кнопки панели инструментов */
+.rg-mediafiles-toolbar__btn {
+     width: 38px;
+     height: 38px;
+     background-color: #ededed;
+     background-image: none;
+     border-radius: 4px;
+ }
+
+.rg-mediafiles-toolbar__btn.x-btn-over {
+     border-color: #68a081;
+     background: #cbe6d7; }
+
+.rg-mediafiles-toolbar__btn.x-btn-pressed { 
+    background: #b1cebe !important; }
+
+.rg-mediafiles-toolbar__btn.x-btn-disabled { 
+    opacity: 0.3; }
+
+
+/**
+ * Предварительный просмотр в подсказке.
+ */
+.rg-mediafiles__celltip-icon,
+.rg-mediafiles__celltip-preview {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 180px;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    margin-bottom: 10px;
+    margin-top: 10px; }
+
+.rg-mediafiles__celltip-icon {
+     height: 100px; }
+
+
+/**
+ * Виджет панели отображения файлов / папок в виде списка.
+ */
+/**
+ * Элемента списка.
+ * Rg.be.mediafiles.ListView.itemSelector = "..." 
+ */
+.rg-mediafiles-listview__item {
+    position: relative;
+    display: block;
+    float: left;
+    margin: 3px;
+    padding: 1px;
+    width: 150px;
+    height: 150px;
+    background-color: #fbfbfb;
+    border-radius: 10px;
+    font: normal 14px/16px "Roboto Condensed", helvetica, arial, verdana, sans-serif;
+    color: #878787;
+    overflow: hidden; }
+
+.rg-mediafiles-listview__item.x-view-item-focused {
+    outline-style: solid !important; }
+
+/**
+ * Над элементом.
+ * Rg.be.mediafiles.ListView.overItemCls = "..." 
+ */
+.rg-mediafiles-listview__item_over {
+    background-color: #ededed; }
+
+/**
+ * Выделенный элемент.
+ * Rg.be.mediafiles.ListView.selectedItemCls = "..." 
+ */
+.rg-mediafiles-listview__item_selected {
+    background: #eff5fb;
+    border:1px solid silver;
+    padding: 4px; }
+
+    .rg-mediafiles-listview__item_selected .rg-mediafiles-listview__thumb {
+        background: transparent; }
+
+/* Обёртка элемента */
+.rg-mediafiles-listview__wrap {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 20px 30px 40px 30px; }
+
+/* Значок элемента */
+.rg-mediafiles-listview__icon {
+    position: relative; }
+
+    .rg-mediafiles-listview__icon img {
+        width: auto;
+        height : auto;
+        max-width: 100%;
+        max-height: 100%; }
+
+/* Вывод изображения элемента */
+.rg-mediafiles-listview__preview {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 0px 1px 40px 1px;
+    display: flex;
+    align-items: center;
+    text-align: center; }
+
+    .rg-mediafiles-listview__preview img {
+        width: auto;
+        height : auto;
+        max-height: 100%; }
+
+/* Перекрытие значка элемента */
+.rg-mediafiles-listview__overlay {
+    position: absolute;
+    right: 0;
+    bottom: 15px;
+    width: 100%;
+    height: 45%;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: contain; }
+
+.rg-mediafiles-listview__title {
+    position: absolute;
+    left: 0;
+    bottom: 3px;
+    width: 100%;
+    height: 20px;
+    text-align: center;
+    font: normal 15px/16px helvetica, arial, verdana, sans-serif;
+    padding: 0 5px 0 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 20px; }
+
+
+/**
+ * Предварительный просмотр в подсказке.
+ */
+.rg-mediafiles-form__preview {
+    width: 100%;
+    height: 100%;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: contain; }
+
+
+/**
+ * Отображение ошибки в одном из полей формы.
+ */
+.rg-mediafiles-error .x-form-display-field {
+    color: #ff5a4c; }
+
+
+/**
+ * Панель инструментов просмотра файлов.
+ */
+ /* Значок "Корневая папка" */
+.rg-mediafiles__icon-home { 
+    background-image: url("../images/toolbar/icon-home.svg"); 
+    background-size: contain; }
+
+/*.g-tree .x-grid-tree-node-expanded .x-tree-icon-parent*/
+
+/* Значок "Парейти на уровень выше" */
+.rg-mediafiles__icon-up { 
+    background-image: url("../images/toolbar/icon-up.svg"); 
+    background-size: contain; }
+
+/* Значок "Создать папку" */
+.rg-mediafiles__icon-create_folder { 
+    background-image: url("../images/toolbar/icon-create_folder.svg"); 
+    background-size: contain; }
+
+/* Значок "Создать файл" */
+.rg-mediafiles__icon-create_file { 
+    background-image: url("../images/toolbar/icon-create_file.svg"); 
+    background-size: contain; }
+
+/* Значок "Удалить выбранные папки / файлы" */
+.rg-mediafiles__icon-delete { 
+    background-image: url("../images/toolbar/icon-delete.svg"); 
+    background-size: contain; }
+
+/* Значок "Обновить" */
+.rg-mediafiles__icon-refresh { 
+    background-image: url("../images/toolbar/icon-refresh.svg"); 
+    background-size: contain; }
+
+/* Значок "Поиск папки / файла" */
+.rg-mediafiles__icon-find { 
+    background-image: url("../images/toolbar/icon-find.svg"); 
+    background-size: contain; }
+
+/* Значок "Профилирование папки / файла" */
+.rg-mediafiles__icon-profile_on { 
+    background-image: url("../images/toolbar/icon-profile_on.svg"); 
+    background-size: contain; }
+
+.rg-mediafiles__icon-profile_off { 
+    background-image: url("../images/toolbar/icon-profile_off.svg"); 
+    background-size: contain; }
+
+/* Значок "Выделить все" */
+.rg-mediafiles__icon-select { 
+    background-image: url("../images/toolbar/icon-select.svg"); 
+    background-size: contain; }
+
+/* Значок "Инвертировать выделение" */
+.rg-mediafiles__icon-inselect { 
+    background-image: url("../images/toolbar/icon-inselect.svg"); 
+    background-size: contain; }
+
+/* Значок "Убрать выделение" */
+.rg-mediafiles__icon-unselect { 
+    background-image: url("../images/toolbar/icon-unselect.svg"); 
+    background-size: contain; }
+
+/* Значок "Загрузить" */
+.rg-mediafiles__icon-upload { 
+    background-image: url("../images/toolbar/icon-upload.svg"); 
+    background-size: contain; }
+
+/* Значок "Скачать" */
+.rg-mediafiles__icon-download { 
+    background-image: url("../images/toolbar/icon-download.svg"); 
+    background-size: contain; }
+
+/* Значок "Архивировать" */
+.rg-mediafiles__icon-compress { 
+    background-image: url("../images/toolbar/icon-compress.svg"); 
+    background-size: contain; }
+
+/* Значок "Разархивировать" */
+.rg-mediafiles__icon-extract { 
+    background-image: url("../images/toolbar/icon-extract.svg"); 
+    background-size: contain; }
+
+/* Значок "Переименовать" */
+.rg-mediafiles__icon-rename { 
+    background-image: url("../images/toolbar/icon-rename.svg"); 
+    background-size: contain; }
+
+/* Значок "Редактировать файл" */
+.rg-mediafiles__icon-edit { 
+    background-image: url("../images/toolbar/icon-edit.svg"); 
+    background-size: contain; }
+
+/* Значок "Просмотреть файл" */
+.rg-mediafiles__icon-view { 
+    background-image: url("../images/toolbar/icon-view.svg"); 
+    background-size: contain; }
+
+/* Значок "Права доступа" */
+.rg-mediafiles__icon-permissions { 
+    background-image: url("../images/toolbar/icon-permissions.svg"); 
+    background-size: contain; }
+
+/* Значок "Копировать выбранные папки / файлы" */
+.rg-mediafiles__icon-copy { 
+    background-image: url("../images/toolbar/icon-copy.svg"); 
+    background-size: contain; }
+
+/* Значок "Вырезать" */
+.rg-mediafiles__icon-cut { 
+    background-image: url("../images/toolbar/icon-cut.svg"); 
+    background-size: contain; }
+
+/* Значок "Вставить" */
+.rg-mediafiles__icon-paste { 
+    background-image: url("../images/toolbar/icon-paste.svg"); 
+    background-size: contain; }
+
+/* Значок "Информация о выбранной папке / файле" */
+.rg-mediafiles__icon-attributes { 
+    background-image: url("../images/toolbar/icon-attributes.svg"); 
+    background-size: contain; }
+
+/* Значок "Сетка" */
+.rg-mediafiles__icon-grid { 
+    background-image: url("../images/toolbar/icon-grid.svg"); 
+    background-size: contain; }
+
+/* Значок "Список" */
+.rg-mediafiles__icon-list { 
+    background-image: url("../images/toolbar/icon-list.svg"); 
+    background-size: contain; }
+
+/* Значок "Справка" */
+.rg-mediafiles__icon-info { 
+    background-image: url("../images/toolbar/icon-info.svg"); 
+    background-size: contain; }
+
+/* Значок "Настройки" */
+.rg-mediafiles__icon-settings { 
+    background-image: url("../images/toolbar/icon-settings.svg"); 
+    background-size: contain; }
+
+
+/**
+ * Панель инструментов дерева папок.
+ */
+ /* Значок "Развернуть все папки" */
+.rg-mediafiles__icon-expand { 
+    background-image: url("../images/toolbar/icon-expand.svg"); 
+    background-size: contain; }
+
+/* Значок "Свернуть все папки" */
+.rg-mediafiles__icon-collapse { 
+    background-image: url("../images/toolbar/icon-collapse.svg"); 
+    background-size: contain; }
+
+
+/**
+ * Вид папок.
+ */
+ /* Без значка */
+.g-tree .x-tree-icon-parent.empty { 
+    background: #fff; 
+    width: 1px;
+    height: 16px; }
+
+/* Значок "Корневая папка" */
+.g-tree .x-tree-icon-parent.rg-mediafiles__icon-folder_media { 
+    background-image: url("../images/folders/icon-folder_media.svg"); 
+    background-size: contain; }
+
+.g-tree .x-grid-tree-node-expanded .x-tree-icon-parent.rg-mediafiles__icon-folder_media { 
+    background-image: url("../images/folders/icon-folder_media-opened.svg"); 
+    background-size: contain; }
+
+/* Значок "Корневая папка" */
+.g-tree .x-tree-icon-parent.rg-mediafiles__icon-folder_public { 
+    background-image: url("../images/folders/icon-folder_public.svg"); 
+    background-size: contain; }
+
+.g-tree .x-grid-tree-node-expanded .x-tree-icon-parent.rg-mediafiles__icon-folder_public { 
+    background-image: url("../images/folders/icon-folder_public-opened.svg"); 
+    background-size: contain; }
+
+.g-tree .x-tree-icon-parent.rg-mediafiles__icon-folder_vendor { 
+    background-image: url("../images/folders/icon-folder_vendor.svg"); 
+    background-size: contain; }
+
+.g-tree .x-grid-tree-node-expanded .x-tree-icon-parent.rg-mediafiles__icon-folder_vendor { 
+    background-image: url("../images/folders/icon-folder_vendor-opened.svg"); 
+    background-size: contain; }
+
+.g-tree .x-tree-icon-parent.rg-mediafiles__icon-folder_config { 
+    background-image: url("../images/folders/icon-folder_config.svg"); 
+    background-size: contain;
+}
+.g-tree .x-grid-tree-node-expanded .x-tree-icon-parent.rg-mediafiles__icon-folder_config { 
+    background-image: url("../images/folders/icon-folder_config-opened.svg"); 
+    background-size: contain; }
+
+.g-tree .x-tree-icon-parent.rg-mediafiles__icon-folder_runtime { 
+    background-image: url("../images/folders/icon-folder_runtime.svg"); 
+    background-size: contain; }
+
+.g-tree .x-grid-tree-node-expanded .x-tree-icon-parent.rg-mediafiles__icon-folder_runtime { 
+    background-image: url("../images/folders/icon-folder_runtime-opened.svg"); 
+    background-size: contain; }
+
+
+/**
+ * Вид файлов: сетка.
+ */
+/* Заливка заднего фона сетки (см. идент. viewManager) */
+#rg-mediafiles-grid .x-grid-view {
+    background: url("../images/toolbar/watermark.svg") no-repeat calc(100% - 25px) calc(100% - 20px);
+    background-size: 100px; }
+
+/**
+ * Строка выбора файла / папки.
+ * Ext.window.Window.bodyCls = "rg-mediafiles-dialog"
+ */
+.rg-mediafiles-dialog.x-border-layout-ct { 
+    background-color: #f5f5f5; }
+
+
+/**
+ * Строка выбора файла / папки.
+ */
+.rg-mediafiles-footer { 
+    background-color: #f5f5f5; }
+
+
+/**
+ * Навигационная цепочка.
+ */
+.rg-mediafiles-breadcrumbs {
+    font-size: 12px;
+    color: #6667;
+    padding: 5px 0 5px 0; }
+
+    .rg-mediafiles-breadcrumbs span {
+        padding: 5px 6px 5px 6px;
+        background: #ededed;
+        margin: 2px;
+        color: #656565;
+        border-radius: 4px; }
+
+        .rg-mediafiles-breadcrumbs span:first-child {
+            margin-left: 0; }
+
+    .rg-mediafiles-breadcrumbs .item:hover {
+        cursor: default;
+        background: #cbe6d7; }
+
+    .rg-mediafiles-breadcrumbs .divider {
+        background: url("../images/separator.svg") no-repeat center center;
+        margin: 0; }
+
+    .rg-mediafiles-breadcrumbs .item_active:hover,
+    .rg-mediafiles-breadcrumbs .item_active {
+        background: #e1e1e1; }
