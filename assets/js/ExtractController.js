@@ -1,0 +1,1 @@
+Ext.define('Rg.be.mediafiles.ExtractController',{extend:'Ge.view.form.PanelController',alias:'controller.rg-be-mediafiles-extract',onSelectWhere:function(me,record,eOpts){let folder=Ext.getCmp(this.view.id+'__folder');if(record.id==='current')folder.hide();else folder.show();}});
